@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân Tích Chuyên Sâu Thông Tư 99/2025/TT-BTC</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1565c0;
+            --accent-color: #42a5f5;
+            --text-color: #333;
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --sidebar-width: 280px;
+            --navbar-height: 60px;
+            --success-color: #2e7d32;
+            --danger-color: #c62828;
+            --warning-color: #f9a825;
+            --info-color: #0277bd;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container-fluid {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0 20px;
+            height: var(--navbar-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .navbar-brand i { margin-right: 10px; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 20px 15px;
+            display: block;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--secondary-color);
+        }
+
+        .main-wrapper {
+            display: flex;
+            margin-top: var(--navbar-height);
+            height: calc(100vh - var(--navbar-height));
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            padding-top: 20px;
+            position: fixed;
+            top: var(--navbar-height);
+            bottom: 0;
+            overflow-y: auto;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s, border-left 0.3s;
+            border-left: 4px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .sidebar nav a:hover {
+            background-color: #e3f2fd;
+        }
+
+        .sidebar nav a.active {
+            background-color: #bbdefb;
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left-color: var(--primary-color);
+        }
+
+        .content-area {
+            flex-grow: 1;
+            padding: 30px;
+            margin-left: var(--sidebar-width);
+            overflow-y: auto;
+        }
+
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+        
+        .content-header {
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .content-header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+        .content-header p {
+            margin-top: 5px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background-color: #e3f2fd;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .info-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-right: 20px;
+        }
+
+        .insight-section {
+            margin-top: 30px;
+            border: 1px solid #b3e5fc;
+            background-color: #f1f8ff;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .insight-section .insight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .insight-section .insight-item:last-child { margin-bottom: 0; }
+        .insight-section .insight-item i {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+            padding-top: 4px;
+        }
+        .insight-section .insight-item p {
+            margin: 0;
+            flex: 1;
+        }
+        .insight-section .insight-item strong { color: var(--primary-color); }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        .tab-link {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #e9ecef;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+            margin-right: 5px;
+            font-weight: 500;
+        }
+        .tab-link.active {
+            background: var(--card-bg);
+            border-bottom: 2px solid var(--card-bg);
+            margin-bottom: -2px;
+            color: var(--primary-color);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .account-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid;
+        }
+        .account-card.removed { background-color: #ffebee; border-color: var(--danger-color); }
+        .account-card.added { background-color: #e8f5e9; border-color: var(--success-color); }
+        .account-card.renamed { background-color: #fff3e0; border-color: var(--warning-color); }
+        .account-card i {
+            width: 30px;
+            font-size: 1.2rem;
+        }
+        .account-card .removed { color: var(--danger-color); }
+        .account-card .added { color: var(--success-color); }
+        .account-card .renamed { color: var(--warning-color); }
+
+        .account-card .code {
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            width: 80px;
+        }
+        .account-card .name { flex: 1; }
+
+        .chart-wrapper {
+            position: relative;
+            height: 350px;
+            width: 100%;
+            margin: auto;
+            margin-top: 20px;
+        }
+        
+        .fs-change-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .fs-change-table th, .fs-change-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        .fs-change-table th {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .fs-change-table tr:nth-child(even) { background-color: var(--bg-color); }
+        .fs-change-table .change-type {
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: white;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .change-type.new { background-color: var(--success-color); }
+        .change-type.removed { background-color: var(--danger-color); }
+        .change-type.modified { background-color: var(--warning-color); color: var(--text-color); }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .accordion-header {
+            background-color: #f5f5f5;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-header i { transition: transform 0.3s; }
+        .accordion-header.active i { transform: rotate(180deg); }
+        .accordion-content {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        .accordion-content .inner { padding: 15px 0; }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1001;
+            }
+            .content-area {
+                margin-left: 0;
+            }
+            .nav-links {
+                display: none; /* Simple hiding for mobile, could be a hamburger menu */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="navbar">
+            <div class="navbar-brand"><i class="fas fa-chart-line"></i>Phân Tích TT 99/2025/TT-BTC</div>
+            <ul class="nav-links" id="main-nav">
+                <li><a href="#phan-1">I. Quy Định Chung</a></li>
+                <li><a href="#phan-2">II. Chứng Từ & Sổ Kế Toán</a></li>
+                <li><a href="#phan-3">III. Tài Khoản Kế Toán</a></li>
+                <li><a href="#phan-4">IV. Báo Cáo Tài Chính</a></li>
+                <li><a href="#phan-5">V. Điều Khoản Thi Hành</a></li>
+            </ul>
+        </header>
+
+        <div class="main-wrapper">
+            <aside class="sidebar" id="sidebar">
+                <nav id="sidebar-nav-phan-1" class="sidebar-nav">
+                    <ul>
+                        <li><a href="#phan-1-1">1. Nguyên Tắc Xây Dựng</a></li>
+                        <li><a href="#phan-1-2">2. Phạm Vi & Đối Tượng</a></li>
+                        <li><a href="#phan-1-3">3. Quản Trị & Kiểm Soát</a></li>
+                        <li><a href="#phan-1-4">4. Đơn Vị Tiền Tệ</a></li>
+                        <li><a href="#phan-1-5">5. Kế Toán Đơn Vị Trực Thuộc</a></li>
+                    </ul>
+                </nav>
+                 <nav id="sidebar-nav-phan-2" class="sidebar-nav">
+                    <ul>
+                        <li><a href="#phan-2-1">1. Thiết Kế & Sửa Đổi</a></li>
+                        <li><a href="#phan-2-2">2. Lập, Ký & Kiểm Soát</a></li>
+                    </ul>
+                </nav>
+                 <nav id="sidebar-nav-phan-3" class="sidebar-nav">
+                    <ul>
+                        <li><a href="#phan-3-1">1. Thay Đổi Lớn Danh Mục</a></li>
+                        <li><a href="#phan-3-2">2. Thay Đổi Phương Pháp Hạch Toán</a></li>
+                    </ul>
+                </nav>
+                 <nav id="sidebar-nav-phan-4" class="sidebar-nav">
+                    <ul>
+                        <li><a href="#phan-4-1">1. Hệ Thống & Kỳ Lập Báo Cáo</a></li>
+                        <li><a href="#phan-4-2">2. Thay Đổi Lớn Trên BCTC</a></li>
+                    </ul>
+                </nav>
+                 <nav id="sidebar-nav-phan-5" class="sidebar-nav">
+                    <ul>
+                        <li><a href="#phan-5-1">1. Hiệu Lực Thi Hành</a></li>
+                        <li><a href="#phan-5-2">2. Hướng Dẫn Chuyển Đổi</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main class="content-area">
+                <!-- PAGE 1: QUY ĐỊNH CHUNG -->
+                <div id="page-phan-1" class="page-content">
+                    <section id="phan-1-1">
+                        <div class="content-header">
+                            <h1>I. Nguyên Tắc Xây Dựng và Quy Định Chung</h1>
+                            <p>Nền tảng và các quy định cốt lõi định hình Thông tư 99/2025/TT-BTC.</p>
+                        </div>
+                        <div class="card">
+                            <h2>1. Nguyên Tắc Xây Dựng Thông Tư 99</h2>
+                            <p>Thông tư 99 được xây dựng dựa trên 5 nguyên tắc cốt lõi, tạo ra một khuôn khổ kế toán hiện đại, linh hoạt và tiệm cận với các chuẩn mực quốc tế.</p>
+                            <div class="grid-container">
+                                <div class="info-card">
+                                    <i class="fas fa-layer-group"></i>
+                                    <div>
+                                        <h4>Kế thừa và Hoàn thiện</h4>
+                                        <p>Giữ lại các quy định phù hợp của TT200, đồng thời sửa đổi, khắc phục các hạn chế đã bộc lộ.</p>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <i class="fas fa-globe"></i>
+                                    <div>
+                                        <h4>Tiếp cận thông lệ quốc tế</h4>
+                                        <p>Cập nhật nhiều nội dung để tiếp cận gần hơn với chuẩn mực và thông lệ kế toán quốc tế (IFRS).</p>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <i class="fas fa-cogs"></i>
+                                    <div>
+                                        <h4>Tăng tính linh hoạt cho DN</h4>
+                                        <p>Trao quyền cho doanh nghiệp trong việc thiết kế hệ thống chứng từ, sổ và tài khoản kế toán.</p>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <i class="fas fa-sitemap"></i>
+                                    <div>
+                                        <h4>Tăng cường phân cấp, trao quyền</h4>
+                                        <p>Hướng tới mục tiêu cắt giảm các thủ tục hành chính không cần thiết trong công tác kế toán.</p>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <div>
+                                        <h4>Tạo sự chủ động trong hạch toán</h4>
+                                        <p>Cho phép DN hạch toán linh hoạt dựa trên bản chất giao dịch thay vì hình thức cứng nhắc.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="phan-1-2" class="card">
+                        <h2>2. Phạm vi điều chỉnh và Đối tượng áp dụng</h2>
+                        <h3>Phạm vi điều chỉnh</h3>
+                        <p>Thông tư hướng dẫn về chứng từ kế toán, tài khoản kế toán, ghi sổ kế toán và lập, trình bày Báo cáo tài chính. <strong>Lưu ý:</strong> Việc xác định nghĩa vụ thuế với ngân sách nhà nước vẫn thực hiện theo pháp luật về thuế.</p>
+                        <h3>Đối tượng áp dụng</h3>
+                        <ul>
+                            <li>Áp dụng cho các DN thuộc mọi lĩnh vực, mọi thành phần kinh tế.</li>
+                            <li>Các DNVVN, cơ sở ngoài công lập, và các đơn vị kế toán khác được lựa chọn áp dụng Thông tư này nhưng phải đảm bảo tính nhất quán.</li>
+                            <li>Khi có sự thay đổi, phải trình bày lại số liệu so sánh và thuyết minh trên BCTC.</li>
+                        </ul>
+                    </section>
+                    
+                    <section id="phan-1-3" class="card">
+                        <h2>3. Công tác quản trị và kiểm soát nội bộ</h2>
+                        <p>Thông tư nhấn mạnh trách nhiệm của DN trong việc tự xây dựng quy chế quản trị nội bộ và tổ chức kiểm soát nội bộ. Mục đích là để phân định rõ quyền, nghĩa vụ và trách nhiệm của từng bộ phận, cá nhân, đảm bảo việc tạo lập, kiểm soát các giao dịch kinh tế tuân thủ pháp luật và bảo vệ tài sản của DN.</p>
+                    </section>
+
+                    <section id="phan-1-4" class="card">
+                        <h2>4. Đơn vị tiền tệ trong kế toán</h2>
+                        <p>Hướng dẫn rõ hơn các tiêu chí ưu tiên khi lựa chọn đơn vị tiền tệ trong kế toán, nhấn mạnh đó phải là đơn vị tiền tệ được sử dụng chủ yếu trong các giao dịch của DN.</p>
+                        <h3>Quy định về tỷ giá hối đoái khi thay đổi đơn vị tiền tệ:</h3>
+                        <ul>
+                            <li><b>Trên Báo cáo tình hình tài chính:</b> Sử dụng tỷ giá mua bán chuyển khoản trung bình của ngân hàng thương mại nơi DN thường xuyên giao dịch tại ngày thay đổi.</li>
+                            <li><b>Trên Báo cáo KQKD và LCTT:</b> Sử dụng tỷ giá mua bán chuyển khoản trung bình của kỳ trước liền kề với kỳ thay đổi.</li>
+                        </ul>
+                    </section>
+
+                    <section id="phan-1-5" class="card">
+                        <h2>5. Tổ chức công tác kế toán tại đơn vị trực thuộc</h2>
+                        <p>DN được trao toàn quyền quyết định công tác kế toán tại các đơn vị trực thuộc, miễn là không trái quy định của pháp luật.</p>
+                        <ul>
+                            <li><b>Luân chuyển nội bộ:</b> DN được quyết định việc ghi nhận hoặc không ghi nhận doanh thu, giá vốn khi luân chuyển sản phẩm, hàng hóa, dịch vụ trong nội bộ.</li>
+                            <li><b>Lập BCTC:</b> DN có thể quyết định cho đơn vị trực thuộc lập hoặc không lập BCTC riêng, nhưng phải đảm bảo BCTC tổng thể của DN bao gồm thông tin của tất cả các đơn vị.</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <!-- PAGE 2: CHỨNG TỪ & SỔ KẾ TOÁN -->
+                <div id="page-phan-2" class="page-content">
+                    <section id="phan-2-1">
+                        <div class="content-header">
+                            <h1>II. Chứng Từ Kế Toán và Sổ Kế Toán</h1>
+                            <p>Những thay đổi về tính linh hoạt và trách nhiệm trong việc quản lý chứng từ, sổ sách.</p>
+                        </div>
+                        <div class="card">
+                            <h2>1. Thiết kế và sửa đổi biểu mẫu</h2>
+                            <p>Một trong những thay đổi quan trọng nhất là trao quyền tự chủ cho doanh nghiệp.</p>
+                             <div class="info-card">
+                                <i class="fas fa-edit"></i>
+                                <div>
+                                    <h4>Toàn quyền tự thiết kế</h4>
+                                    <p>DN được trao quyền tự thiết kế, sửa đổi, bổ sung biểu mẫu chứng từ và sổ kế toán so với các mẫu hướng dẫn trong Thông tư.</p>
+                                </div>
+                            </div>
+                            <h3 style="margin-top: 20px;">Yêu cầu bắt buộc khi tự thiết kế:</h3>
+                            <ul>
+                                <li>Phải ban hành <strong>Quy chế hạch toán</strong> (hoặc tài liệu tương đương) làm cơ sở.</li>
+                                <li>Phải đảm bảo tuân thủ Luật Kế toán và các nguyên tắc: phản ánh đầy đủ, trung thực, minh bạch, dễ kiểm tra, đối chiếu.</li>
+                                <li>Nếu DN không tự thiết kế, sửa đổi thì áp dụng hệ thống theo hướng dẫn tại Thông tư.</li>
+                            </ul>
+                        </div>
+                    </section>
+                    <section id="phan-2-2" class="card">
+                        <h2>2. Lập, ký và kiểm soát chứng từ kế toán</h2>
+                        <p>Tăng cường kiểm soát và làm rõ trách nhiệm cá nhân trong việc ký duyệt chứng từ.</p>
+                         <div class="info-card" style="border-left-color: var(--danger-color); background-color: #ffebee;">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--danger-color);"></i>
+                            <div>
+                                <h4>Quy định mới về ký "thừa ủy quyền"</h4>
+                                <p><strong>Kế toán trưởng</strong> (hoặc người được ủy quyền) <strong>không được ký "thừa ủy quyền"</strong> chức danh của người quản lý, điều hành DN trên chứng từ kế toán, trừ trường hợp pháp luật có quy định khác.</p>
+                            </div>
+                        </div>
+                         <div class="insight-section">
+                            <div class="insight-item">
+                                <i class="fas fa-search"></i>
+                                <p><strong>Tóm tắt:</strong> Quy định mới siết chặt việc Kế toán trưởng ký thay cho Giám đốc trên chứng từ, chỉ cho phép trong các trường hợp đặc biệt do pháp luật quy định.</p>
+                            </div>
+                            <div class="insight-item">
+                                <i class="fas fa-bullseye"></i>
+                                <p><strong>Phân tích & Ý nghĩa:</strong> Thay đổi này nhằm nâng cao trách nhiệm của người đứng đầu doanh nghiệp, ngăn chặn việc lạm dụng quyền lực hoặc đẩy trách nhiệm pháp lý cho Kế toán trưởng. Nó buộc người quản lý phải tham gia trực tiếp hơn vào việc phê duyệt các giao dịch, tăng cường tính kiểm soát và minh bạch.</p>
+                            </div>
+                            <div class="insight-item">
+                                <i class="fas fa-tasks"></i>
+                                <p><strong>Hành động đề xuất:</strong> Doanh nghiệp cần rà soát lại ngay lập tức quy chế quản trị nội bộ và quy trình phê duyệt chứng từ. Phân định rõ ràng, văn bản hóa các trường hợp ủy quyền ký duyệt (nếu có) và đảm bảo tuân thủ chặt chẽ quy định mới này để tránh rủi ro pháp lý.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- PAGE 3: TÀI KHOẢN KẾ TOÁN -->
+                <div id="page-phan-3" class="page-content">
+                    <section id="phan-3-1">
+                        <div class="content-header">
+                            <h1>III. Hệ Thống Tài Khoản Kế Toán</h1>
+                            <p>Những thay đổi lớn và cập nhật quan trọng trong danh mục và phương pháp hạch toán.</p>
+                        </div>
+                        <div class="card">
+                            <h2>1. Những thay đổi lớn về Danh mục hệ thống tài khoản</h2>
+                            <p>Thông tư 99 đã có những điều chỉnh quan trọng đối với hệ thống tài khoản kế toán so với Thông tư 200, phản ánh sự thay đổi trong các giao dịch kinh tế và tiếp cận gần hơn với chuẩn mực quốc tế.</p>
+                            
+                            <div class="chart-wrapper">
+                                <canvas id="accountChangesChart"></canvas>
+                            </div>
+
+                            <div class="tabs" id="account-tabs">
+                                <div class="tab-link active" onclick="openTab(event, 'tab-removed')"><i class="fas fa-trash-alt"></i> Bỏ tài khoản</div>
+                                <div class="tab-link" onclick="openTab(event, 'tab-added')"><i class="fas fa-plus-circle"></i> Bổ sung tài khoản</div>
+                                <div class="tab-link" onclick="openTab(event, 'tab-renamed')"><i class="fas fa-sync-alt"></i> Đổi tên tài khoản</div>
+                            </div>
+
+                            <div id="tab-removed" class="tab-content active">
+                                <h3>Các tài khoản bị bãi bỏ (7)</h3>
+                                <div class="account-card removed">
+                                    <i class="fas fa-minus-circle removed"></i><span class="code">1385</span><span class="name">Phải thu về cổ phần hóa</span>
+                                </div>
+                                <div class="account-card removed">
+                                    <i class="fas fa-minus-circle removed"></i><span class="code">161</span><span class="name">Chi sự nghiệp</span>
+                                </div>
+                                <div class="account-card removed">
+                                    <i class="fas fa-minus-circle removed"></i><span class="code">417</span><span class="name">Quỹ đầu tư phát triển</span>
+                                </div>
+                                <div class="account-card removed">
+                                    <i class="fas fa-minus-circle removed"></i><span class="code">441</span><span class="name">Nguồn vốn đầu tư xây dựng cơ bản</span>
+                                </div>
+                                <div class="account-card removed">
+                                    <i class="fas fa-minus-circle removed"></i><span class="code">461</span><span class="name">Nguồn kinh phí sự nghiệp</span>
+                                </div>
+                                <div class="account-card removed">
+                                    <i class="fas fa-minus-circle removed"></i><span class="code">466</span><span class="name">Nguồn kinh phí đã hình thành TSCĐ</span>
+                                </div>
+                                <div class="account-card removed">
+                                    <i class="fas fa-minus-circle removed"></i><span class="code">611</span><span class="name">Mua hàng</span>
+                                </div>
+                            </div>
+
+                            <div id="tab-added" class="tab-content">
+                                 <h3>Các tài khoản được bổ sung (8)</h3>
+                                <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">1383</span><span class="name">Thuế TTĐB của hàng nhập khẩu</span>
+                                </div>
+                                <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">215</span><span class="name">Tài sản sinh học</span>
+                                </div>
+                                <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">2295</span><span class="name">Dự phòng tổn thất tài sản sinh học</span>
+                                </div>
+                                <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">332</span><span class="name">Phải trả cổ tức, lợi nhuận</span>
+                                </div>
+                                <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">2413</span><span class="name">Sửa chữa, bảo dưỡng định kỳ TSCĐ</span>
+                                </div>
+                                <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">2414</span><span class="name">Nâng cấp, cải tạo TSCĐ</span>
+                                </div>
+                                 <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">82111</span><span class="name">Chi phí thuế TNDN hiện hành theo Luật thuế TNDN</span>
+                                </div>
+                                 <div class="account-card added">
+                                    <i class="fas fa-plus-circle added"></i><span class="code">82112</span><span class="name">Chi phí thuế TNDN bổ sung theo quy định về thuế tối thiểu toàn cầu</span>
+                                </div>
+                            </div>
+                            
+                            <div id="tab-renamed" class="tab-content">
+                                 <h3>Các tài khoản được đổi tên</h3>
+                                <div class="account-card renamed">
+                                    <i class="fas fa-random renamed"></i><span class="code">112</span><span class="name">"Tiền gửi ngân hàng" <i class="fas fa-arrow-right"></i> "Tiền gửi không kỳ hạn"</span>
+                                </div>
+                                <div class="account-card renamed">
+                                    <i class="fas fa-random renamed"></i><span class="code">158</span><span class="name">"Hàng hóa kho bảo thuế" <i class="fas fa-arrow-right"></i> "Nguyên liệu, vật tư tại kho bảo thuế"</span>
+                                </div>
+                                <div class="account-card renamed">
+                                    <i class="fas fa-random renamed"></i><span class="code">242</span><span class="name">"Chi phí trả trước" <i class="fas fa-arrow-right"></i> "Chi phí chờ phân bổ"</span>
+                                </div>
+                                 <div class="account-card renamed">
+                                    <i class="fas fa-random renamed"></i><span class="code">3387</span><span class="name">"Doanh thu chưa thực hiện" <i class="fas fa-arrow-right"></i> "Doanh thu chờ phân bổ"</span>
+                                </div>
+                                 <div class="account-card renamed">
+                                    <i class="fas fa-random renamed"></i><span class="code">419</span><span class="name">"Cổ phiếu quỹ" <i class="fas fa-arrow-right"></i> "Cổ phiếu mua lại của chính mình"</span>
+                                </div>
+                                 <div class="account-card renamed">
+                                    <i class="fas fa-random renamed"></i><span class="code">4112</span><span class="name">"Thặng dư vốn cổ phần" <i class="fas fa-arrow-right"></i> "Thặng dư vốn"</span>
+                                </div>
+                            </div>
+                            <h3 style="margin-top: 30px;">Trao quyền cho Doanh nghiệp</h3>
+                            <p>Thông tư 99 không còn quy định tài khoản chi tiết (cấp 2) cho một số tài khoản, trao quyền cho DN tự xây dựng chi tiết theo yêu cầu quản lý. Ví dụ: TK 111, 112, 113, 121, 153, 156, 211, 213, 3431.</p>
+                        </div>
+                    </section>
+                    
+                    <section id="phan-3-2" class="card">
+                        <h2>2. Thay đổi trong phương pháp hạch toán một số nghiệp vụ chính</h2>
+                        <div id="accordion-container">
+                            <div class="accordion-item">
+                                <div class="accordion-header">a. Kế toán tiền và các khoản phải thu <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <ul>
+                                            <li><b>Cho mượn tài sản:</b> Các khoản cho mượn bằng tài sản phi tiền tệ ghi nhận là phải thu khác, trong khi cho mượn bằng tiền ghi nhận là cho vay.</li>
+                                            <li><b>Tài sản thiếu:</b> Bổ sung hướng dẫn ghi nhận và thuyết minh đối với tài sản thiếu chờ xử lý.</li>
+                                            <li><b>Thanh toán ngay:</b> Bỏ quy định về các khoản nợ phải thu được thanh toán ngay không cần phản ánh qua tài khoản phải thu.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <div class="accordion-header">b. Kế toán các khoản đầu tư tài chính <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <h4>Chứng khoán kinh doanh (CKKD)</h4>
+                                        <ul>
+                                            <li><span class="change-type new">ĐIỂM MỚI QUAN TRỌNG</span> DN <strong>không được</strong> tái phân loại CKKD thành khoản đầu tư nắm giữ đến ngày đáo hạn và ngược lại.</li>
+                                            <li>Bổ sung ví dụ về CKKD: chứng chỉ quỹ, quyền mua cổ phần, chứng quyền, hợp đồng tương lai...</li>
+                                        </ul>
+                                        <h4>Đầu tư nắm giữ đến ngày đáo hạn</h4>
+                                        <ul>
+                                            <li>Bổ sung hướng dẫn chi tiết về phân loại, hạch toán, trích lập dự phòng.</li>
+                                            <li>DN được lựa chọn kế toán chiết khấu, phụ trội theo phương pháp đường thẳng hoặc phương pháp lãi suất thực, nhưng phải áp dụng nhất quán.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <div class="accordion-header">c. Kế toán hàng tồn kho (HTK) <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <ul>
+                                            <li><span class="change-type new">BỔ SUNG</span> 2 phương pháp tính giá HTK là <strong>phương pháp giá bán lẻ</strong> và <strong>phương pháp chi phí chuẩn</strong>.</li>
+                                            <li>Cho phép DN nhập, xuất kho theo giá tạm tính và điều chỉnh về giá thực tế vào cuối kỳ.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <div class="accordion-header">d. Kế toán TSCĐ, BĐSĐT và XDCBDD <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <h4>TSCĐ</h4>
+                                         <ul>
+                                            <li><b>Lãi trả chậm, trả góp:</b> Nếu hợp đồng không quy định rõ lãi suất nhưng thời hạn trả chậm trên 12 tháng, DN vẫn phải tách riêng phần lãi để ghi nhận.</li>
+                                            <li><b>TSCĐ được tài trợ, biếu, tặng:</b> Hạch toán vào các tài khoản liên quan (3387, 711, 4118) tùy thuộc vào việc có kèm điều kiện hay không.</li>
+                                        </ul>
+                                        <h4>Xây dựng cơ bản dở dang (XDCBDD)</h4>
+                                        <ul>
+                                            <li><span class="change-type removed">BÃI BỎ</span> Thông tư 195/2012/TT-BTC về kế toán áp dụng cho đơn vị chủ đầu tư.</li>
+                                            <li><b>Dự án chưa quyết toán:</b> DN xác định giá tạm tính để ghi tăng TSCĐ, sau đó điều chỉnh khi có quyết toán chính thức.</li>
+                                            <li><b>Sửa chữa TSCĐ:</b>
+                                                <ul>
+                                                    <li>Sửa chữa thường xuyên: Hạch toán thẳng vào chi phí.</li>
+                                                    <li>Sửa chữa định kỳ: Hạch toán vào TK 242 để phân bổ.</li>
+                                                    <li>Nâng cấp, cải tạo: Hạch toán tăng nguyên giá TSCĐ.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <div class="accordion-header">e. Kế toán tài sản sinh học (TSSH) - NỘI DUNG MỚI <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <p>Đây là một trong những cập nhật lớn nhất, đưa kế toán Việt Nam tiệm cận hơn với chuẩn mực quốc tế IAS 41.</p>
+                                        <h4>Phân loại và hạch toán:</h4>
+                                        <ul>
+                                            <li><b>Cây lâu năm cho sản phẩm, súc vật làm việc:</b> Kế toán như TSCĐ.</li>
+                                            <li><b>Súc vật nuôi lấy thịt, cây trồng thu hoạch một lần:</b> Toàn bộ chi phí liên quan được hạch toán vào giá gốc của TSSH.</li>
+                                        </ul>
+                                        <p><b>Dự phòng tổn thất TSSH:</b> Thực hiện tương tự như đối với hàng tồn kho.</p>
+                                        <div class="insight-section">
+                                            <div class="insight-item">
+                                                <i class="fas fa-search"></i>
+                                                <p><strong>Tóm tắt:</strong> Lần đầu tiên, Thông tư 99 chính thức đưa ra khái niệm và hướng dẫn kế toán chi tiết cho Tài sản sinh học (TSSH), một loại tài sản đặc thù của ngành nông nghiệp.</p>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-bullseye"></i>
+                                                <p><strong>Phân tích & Ý nghĩa:</strong> Việc chuẩn hóa này giúp các BCTC của doanh nghiệp nông nghiệp phản ánh trung thực hơn giá trị tài sản và kết quả kinh doanh, tăng tính minh bạch và khả năng so sánh, đồng thời là bước tiến lớn trong việc hội nhập với chuẩn mực kế toán quốc tế.</p>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-tasks"></i>
+                                                <p><strong>Hành động đề xuất:</strong> Các doanh nghiệp nông, lâm, ngư nghiệp cần: (1) Rà soát, phân loại lại toàn bộ tài sản theo định nghĩa TSSH; (2) Xây dựng hệ thống theo dõi chi phí phát sinh liên quan đến TSSH; (3) Đào tạo lại đội ngũ kế toán về phương pháp hạch toán và lập dự phòng mới.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <div class="accordion-header">f. Kế toán đầu tư vào đơn vị khác và hợp đồng BCC <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <ul>
+                                            <li><b>Cổ tức bằng cổ phiếu:</b> Nhà đầu tư chỉ theo dõi số lượng cổ phiếu tăng thêm, <strong>không ghi nhận tăng giá trị khoản đầu tư và không ghi nhận doanh thu</strong> hoạt động tài chính.</li>
+                                            <li><b>Hợp đồng hợp tác kinh doanh (BCC):</b> Phân loại thành BCC được đồng kiểm soát và không được đồng kiểm soát để có phương pháp hạch toán phù hợp.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <div class="accordion-header">g. Kế toán dự phòng tổn thất tài sản <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <p>Mở rộng phạm vi trích lập dự phòng cho nhiều loại tài sản hơn:</p>
+                                        <ul>
+                                            <li><span class="change-type new">BỔ SUNG</span> Dự phòng tổn thất cho các khoản đầu tư nắm giữ đến ngày đáo hạn.</li>
+                                            <li><span class="change-type new">BỔ SUNG</span> Dự phòng tổn thất cho các khoản đầu tư vào hợp đồng BCC không đồng kiểm soát.</li>
+                                            <li><span class="change-type new">BỔ SUNG</span> Dự phòng tổn thất tài sản sinh học.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">h. Kế toán thuế và các khoản phải nộp Nhà nước <i class="fas fa-chevron-down"></i></div>
+                                <div class="accordion-content">
+                                    <div class="inner">
+                                        <p>Cập nhật các quy định thuế mới nhất trên toàn cầu:</p>
+                                        <ul>
+                                            <li><span class="change-type new">BỔ SUNG</span> Hướng dẫn kế toán <strong>thuế tối thiểu toàn cầu</strong> tại cả đơn vị chịu trách nhiệm kê khai và đơn vị không chịu trách nhiệm kê khai.</li>
+                                            <li><span class="change-type new">BỔ SUNG</span> Hướng dẫn kế toán thuế nhà thầu.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- PAGE 4: BÁO CÁO TÀI CHÍNH -->
+                <div id="page-phan-4" class="page-content">
+                    <section id="phan-4-1">
+                        <div class="content-header">
+                            <h1>IV. Báo Cáo Tài Chính (BCTC)</h1>
+                            <p>Các thay đổi về mẫu biểu, chỉ tiêu và yêu cầu thuyết minh trên BCTC.</p>
+                        </div>
+                        <div class="card">
+                            <h2>1. Hệ thống BCTC và Kỳ lập báo cáo</h2>
+                             <div class="info-card" style="border-left-color: var(--info-color); background-color: #e1f5fe;">
+                                <i class="fas fa-file-invoice" style="color: var(--info-color);"></i>
+                                <div>
+                                    <h4>Điểm mới: 2 bộ mẫu BCTC riêng biệt</h4>
+                                    <p>Thông tư 99 ban hành 2 bộ mẫu BCTC riêng:
+                                        <br>1. Cho DN đáp ứng giả định <strong>hoạt động liên tục</strong>.
+                                        <br>2. Cho DN <strong>không đáp ứng</strong> giả định hoạt động liên tục.</p>
+                                </div>
+                            </div>
+                            <h3 style="margin-top:20px;">Kỳ lập BCTC giữa niên độ</h3>
+                            <p>Bao gồm BCTC quý (cả quý IV) và BCTC bán niên (6 tháng).</p>
+                        </div>
+                    </section>
+                     <section id="phan-4-2" class="card">
+                        <h2>2. Những thay đổi lớn trên các BCTC</h2>
+                        <h3>a. Báo cáo tình hình tài chính</h3>
+                        <table class="fs-change-table">
+                            <thead>
+                                <tr>
+                                    <th>Loại thay đổi</th>
+                                    <th>Chỉ tiêu bị ảnh hưởng</th>
+                                    <th>Mô tả chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="change-type new">Bổ sung</span></td>
+                                    <td>Đầu tư nắm giữ đến ngày đáo hạn</td>
+                                    <td>Chỉ tiêu mới, được trình bày cả ở phần ngắn hạn và dài hạn.</td>
+                                </tr>
+                                 <tr>
+                                    <td><span class="change-type new">Bổ sung</span></td>
+                                    <td>Tài sản sinh học</td>
+                                    <td>Chỉ tiêu mới, được trình bày cả ở phần ngắn hạn và dài hạn.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="change-type new">Bổ sung</span></td>
+                                    <td>Phải trả cổ tức, lợi nhuận</td>
+                                    <td>Tách ra từ các khoản phải trả khác để theo dõi chi tiết hơn.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="change-type removed">Bỏ</span></td>
+                                    <td>Cho vay (trong mục phải thu)</td>
+                                    <td>Được cơ cấu lại, không còn là chỉ tiêu riêng trong mục Phải thu.</td>
+                                </tr>
+                                 <tr>
+                                    <td><span class="change-type removed">Bỏ</span></td>
+                                    <td>Nguồn vốn đầu tư XDCB, nguồn kinh phí...</td>
+                                    <td>Số dư các tài khoản này được chuyển sang chỉ tiêu "Vốn khác của CSH".</td>
+                                </tr>
+                                 <tr>
+                                    <td><span class="change-type modified">Trình bày lại</span></td>
+                                    <td>Tiền bị giới hạn sử dụng</td>
+                                    <td>Khoản tiền và tương đương tiền bị giới hạn sử dụng sẽ được trình bày ở mục "Tài sản ngắn hạn khác" hoặc "Tài sản dài hạn khác".</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                         <h3>b. Báo cáo kết quả hoạt động kinh doanh</h3>
+                          <table class="fs-change-table">
+                            <thead>
+                                <tr>
+                                    <th>Loại thay đổi</th>
+                                    <th>Chỉ tiêu bị ảnh hưởng</th>
+                                    <th>Mô tả chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="change-type new">Bổ sung</span></td>
+                                    <td>Lãi/lỗ của hoạt động bán, thanh lý BĐSĐT</td>
+                                    <td>Trình bày theo số thuần. Doanh thu và giá vốn hàng bán sẽ không bao gồm doanh thu và giá vốn của BĐSĐT nữa.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <h3>c. Báo cáo lưu chuyển tiền tệ</h3>
+                        <p>Chủ yếu đổi tên một số chỉ tiêu để rõ nghĩa hơn, giúp người đọc dễ hiểu hơn về bản chất dòng tiền.</p>
+                        <ul>
+                            <li>"Lãi, lỗ từ hoạt động đầu tư" <i class="fas fa-arrow-right"></i> <strong>"Lãi/lỗ từ hoạt động đầu tư, tài chính"</strong>.</li>
+                            <li>"Tiền lãi vay đã trả" <i class="fas fa-arrow-right"></i> <strong>"Chi phí đi vay đã trả"</strong>.</li>
+                        </ul>
+
+                        <h3>d. Bản thuyết minh BCTC</h3>
+                        <p>Yêu cầu thuyết minh chi tiết hơn và rõ ràng hơn về các chính sách kế toán và các khoản mục trọng yếu.</p>
+                         <ul>
+                            <li><span class="change-type new">BỔ SUNG</span> Yêu cầu thuyết minh chi tiết về kế toán <strong>Tài sản sinh học, thuế tối thiểu toàn cầu, BCC</strong>...</li>
+                            <li><span class="change-type new">BỔ SUNG</span> Yêu cầu thuyết minh về các khoản mục có giá trị chiếm từ <strong>10% giá trị của chỉ tiêu đó trở lên</strong>.</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <!-- PAGE 5: ĐIỀU KHOẢN THI HÀNH -->
+                <div id="page-phan-5" class="page-content">
+                    <section id="phan-5-1">
+                        <div class="content-header">
+                            <h1>V. Điều Khoản Chuyển Tiếp và Hiệu Lực Thi Hành</h1>
+                            <p>Lộ trình áp dụng và hướng dẫn chuyển đổi từ chế độ kế toán cũ sang chế độ mới.</p>
+                        </div>
+                        <div class="card">
+                            <h2>1. Hiệu lực thi hành</h2>
+                            <div class="info-card">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <h4>Thời điểm áp dụng</h4>
+                                    <p>Thông tư 99/2025/TT-BTC có hiệu lực kể từ ngày <strong>01/01/2026</strong> và áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày 01/01/2026.</p>
+                                </div>
+                            </div>
+                            <h3 style="margin-top:20px;">Các văn bản bị thay thế:</h3>
+                            <ul>
+                                <li>Thông tư 200/2014/TT-BTC</li>
+                                <li>Thông tư 75/2015/TT-BTC</li>
+                                <li>Thông tư 53/2016/TT-BTC</li>
+                                <li>Thông tư 195/2012/TT-BTC</li>
+                            </ul>
+                        </div>
+                    </section>
+                     <section id="phan-5-2" class="card">
+                        <h2>2. Hướng dẫn chuyển đổi số dư</h2>
+                        <p>Thông tư hướng dẫn cụ thể việc chuyển đổi số dư một số tài khoản từ chế độ cũ sang chế độ mới để đảm bảo tính liên tục của sổ sách kế toán.</p>
+                         <table class="fs-change-table">
+                            <thead>
+                                <tr>
+                                    <th>Nội dung chuyển đổi</th>
+                                    <th>Tài khoản/Chỉ tiêu cũ (TT200)</th>
+                                    <th>Tài khoản/Chỉ tiêu mới (TT99)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Nguồn vốn đầu tư</td>
+                                    <td>Số dư TK 441, TK 466</td>
+                                    <td>Kết chuyển sang TK 4118 (Vốn khác của chủ sở hữu)</td>
+                                </tr>
+                                <tr>
+                                    <td>Cổ tức phải trả</td>
+                                    <td>Số dư Có chi tiết TK 338</td>
+                                    <td>Chuyển sang TK 332 (Phải trả cổ tức, lợi nhuận)</td>
+                                </tr>
+                                 <tr>
+                                    <td>Chi phí nâng cấp TSCĐ</td>
+                                    <td>Số dư chi tiết TK 2413</td>
+                                    <td>Chuyển sang TK 2414 (Nâng cấp, cải tạo TSCĐ)</td>
+                                </tr>
+                                <tr>
+                                    <td>Chênh lệch tỷ giá</td>
+                                    <td>Số dư Nợ hoặc Có của TK 412 (cũ)</td>
+                                    <td>Kết chuyển sang TK 4211 (Lợi nhuận sau thuế chưa phân phối năm trước)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const mainNavLinks = document.querySelectorAll('#main-nav a');
+        const sidebarNavLinks = document.querySelectorAll('.sidebar-nav a');
+        const allNavLinks = [...mainNavLinks, ...sidebarNavLinks];
+        const pages = document.querySelectorAll('.page-content');
+        const sidebarNavs = document.querySelectorAll('.sidebar-nav');
+
+        // --- Core Navigation Logic ---
+        const navigate = (hash) => {
+            let targetHash = hash;
+
+            // Set a default hash if the provided one is empty or just '#'
+            if (!targetHash || targetHash === '#') {
+                targetHash = '#phan-1-1';
+            }
+
+            let effectiveHash = targetHash;
+
+            // **FIX IMPLEMENTED HERE**
+            // This logic correctly handles clicks on parent menu items (e.g., #phan-2).
+            // It checks if a direct element for the hash exists. If not, it assumes it's a parent
+            // and looks for the first child link in the corresponding sidebar.
+            const targetSectionElement = document.querySelector(effectiveHash);
+            if (!targetSectionElement) {
+                const potentialParentId = effectiveHash.substring(1); // e.g., "phan-2"
+                const sidebarForParent = document.getElementById(`sidebar-nav-${potentialParentId}`);
+                if (sidebarForParent) {
+                    const firstChildLink = sidebarForParent.querySelector('a');
+                    if (firstChildLink) {
+                        effectiveHash = firstChildLink.getAttribute('href'); // Redirect to first child, e.g., "#phan-2-1"
+                    }
+                }
+            }
+            
+            // Final fallback if the hash is still invalid after the check
+            if (!document.querySelector(effectiveHash)) {
+                effectiveHash = '#phan-1-1';
+            }
+            
+            // Derive section and page IDs from the (now validated) effectiveHash
+            const mainSectionId = effectiveHash.split('-')[0].substring(1) + '-' + effectiveHash.split('-')[1]; // e.g., "phan-1"
+            const pageIdToShow = `page-${mainSectionId}`;
+            
+            // 1. Update Main Navbar Active State
+            mainNavLinks.forEach(link => {
+                const linkMainId = link.getAttribute('href').substring(1);
+                link.classList.toggle('active', linkMainId === mainSectionId);
+            });
+
+            // 2. Update Sidebar Visibility and Active State
+            sidebarNavs.forEach(nav => {
+                nav.style.display = (nav.id === `sidebar-nav-${mainSectionId}`) ? 'block' : 'none';
+            });
+
+            sidebarNavLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === effectiveHash);
+            });
+
+            // 3. Update Page Content Visibility
+            pages.forEach(page => {
+                page.classList.toggle('active', page.id === pageIdToShow);
+            });
+            
+            // 4. Scroll the target section into view
+            const sectionToScroll = document.querySelector(effectiveHash);
+            if (sectionToScroll) {
+                // Using a small timeout allows the DOM to update (display: block) before scrolling
+                setTimeout(() => {
+                    const headerOffset = 70; // navbar height + some margin
+                    const elementPosition = sectionToScroll.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }, 50);
+            }
+        };
+
+        // Event Flow: Handle Clicks on all navigation links
+        allNavLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetHash = this.getAttribute('href');
+                if (location.hash !== targetHash) {
+                    history.pushState(null, null, targetHash);
+                }
+                navigate(targetHash);
+            });
+        });
+
+        // Event Flow: Handle Browser Back/Forward buttons
+        window.addEventListener('popstate', function() {
+            navigate(location.hash);
+        });
+
+        // Initial Load: Navigate to the hash in the URL or the default one
+        navigate(location.hash);
+
+        // --- Component Logic: Tabs for Accounts ---
+        window.openTab = function(evt, tabName) {
+            const tabcontent = document.querySelectorAll("#account-tabs + .tab-content, #account-tabs + div > .tab-content");
+            tabcontent.forEach(tab => {
+                tab.style.display = "none";
+                tab.classList.remove('active');
+            });
+
+            const tablinks = document.querySelectorAll(".tab-link");
+            tablinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // --- Component Logic: Accordion ---
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    content.style.padding = '0 15px';
+                } else {
+                    content.style.padding = '0 15px';
+                    content.style.maxHeight = content.scrollHeight + 30 + "px";
+                }
+            });
+        });
+
+        // --- Data Visualization: Chart.js ---
+        const ctx = document.getElementById('accountChangesChart').getContext('2d');
+        const accountChangesChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Bị Bãi Bỏ', 'Được Bổ Sung', 'Được Đổi Tên'],
+                datasets: [{
+                    label: 'Số Lượng Tài Khoản Thay Đổi',
+                    data: [7, 8, 6],
+                    backgroundColor: [
+                        'rgba(198, 40, 40, 0.7)',
+                        'rgba(46, 125, 50, 0.7)',
+                        'rgba(249, 168, 37, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(198, 40, 40, 1)',
+                        'rgba(46, 125, 50, 1)',
+                        'rgba(249, 168, 37, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                           stepSize: 2
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Tổng Quan Thay Đổi Hệ Thống Tài Khoản (TT99 vs TT200)',
+                        font: {
+                            size: 16
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
